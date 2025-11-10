@@ -1,0 +1,80 @@
+syntax = "proto3";
+
+package product;
+option go_package = "go-grpc-ecommerce-be/proto/product";
+
+import "common/base_response.proto";
+import "common/pagination.proto";
+import "buf/validate/validate.proto";
+
+service ProductService {
+  rpc CreateProduct(CreateProductRequest) returns (CreateProductResponse);
+  rpc GetProduct(GetProductRequest) returns (GetProductResponse);
+  rpc UpdateProduct(UpdateProductRequest) returns (UpdateProductResponse);
+  rpc DeleteProduct(DeleteProductRequest) returns (DeleteProductResponse);
+  rpc ListProducts(ListProductsRequest) returns (ListProductsResponse);
+}
+
+message CreateProductRequest {
+  string name = 1 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
+  string description = 2 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
+  double price = 3 [(buf.validate.field).double.gte = 0];
+  string image_file_name = 4 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
+}
+
+message CreateProductResponse {
+  common.BaseResponse base = 1;
+  string id = 2;
+}
+
+message GetProductRequest {
+  string id = 1 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
+}
+
+message GetProductResponse {
+  common.BaseResponse base = 1;
+  string id = 2;
+  string name = 3;
+  string description = 4;
+  double price = 5;
+  string image_url = 6;
+}
+
+message UpdateProductRequest {
+  string id = 1 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
+  string name = 2 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
+  string description = 3 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
+  double price = 4 [(buf.validate.field).double.gte = 0];
+  string image_file_name = 5 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
+}
+
+message UpdateProductResponse {
+  common.BaseResponse base = 1;
+  string id = 2;
+}
+
+message DeleteProductRequest {
+  string id = 1 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
+}
+
+message DeleteProductResponse {
+  common.BaseResponse base = 1;
+}
+
+message ListProductsRequest {
+  common.PaginationRequest pagination = 1;
+}
+
+message ListProductsResponseItem {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  double price = 4;
+  string image_url = 5;
+}
+
+message ListProductsResponse {
+  common.BaseResponse base = 1;
+  common.PaginationResponse pagination = 2;
+  repeated ListProductsResponseItem data = 3;
+}
