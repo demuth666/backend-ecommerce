@@ -14,7 +14,7 @@ type IProductRepository interface {
 	GetProductById(ctx context.Context, id string) (*entity.Product, error)
 	UpdateProduct(ctx context.Context, product *entity.Product) error
 	DeleteProduct(ctx context.Context, id string, deletedAt time.Time, deletedBy string) error
-	GetProductPagination(ctx context.Context, pagination *common.) ([]*entity.Product, error)
+	GetProductPagination(ctx context.Context, pagination *common.PaginationRequest) ([]*entity.Product, *common.PaginationResponse, error)
 }
 
 type productRepository struct {
@@ -103,18 +103,56 @@ func (pr *productRepository) DeleteProduct(ctx context.Context, id string, delet
 	return nil
 }
 
-func (pr *productRepository) ListProducts(ctx context.Context, id string, deletedAt time.Time, deletedBy string) error {
-	_, err := pr.db.ExecContext(
+func (pr *productRepository) GetProductPagination(ctx context.Context, pagination *common.PaginationRequest) ([]*entity.Product, *common.PaginationResponse, error) {
+	row := pr.db.QueryRowContext(ctx, "select count(*) from product where is_deleted = false")
+	if row.Err() != nil {
+		return nil, nil, row.Err()
+	}
+
+	var totalCount int
+	err := row.Scan(&totalCount)
+	if row.Err() != nil {
+		return nil, nil, row.Err()
+	}
+
+	offset := (pagination.CurrentPage - 1) * pagination.ItemPerPage
+	totalPages := (totalCount + int(pagination.ItemPerPage) - 1) / int(pagination.ItemPerPage)
+
+	rows, err := pr.db.QueryContext(
 		ctx,
-		"UPDATE \"product\" SET deleted_at = $2, deleted_by = $3, is_deleted = true WHERE id = $1",
-		id,
-		deletedAt,
-		deletedBy,
+		"select id, name, description, price, image_file_name from product where is_deleted = false order by created_at desc limit $1 offset $2",
+		pagination.ItemPerPage,
+		offset,
 	)
 	if err != nil {
-		return err
+		return nil, nil, err
 	}
-	return nil
+
+	var products []*entity.Product = make([]*entity.Product, 0)
+
+	for rows.Next() {
+		var product entity.Product
+
+		err = rows.Scan(
+			&product.Id,
+			&product.Name,
+			&product.Description,
+			&product.Price,
+			&product.ImageFileName)
+		if err != nil {
+			return nil, nil, err
+		}
+
+		products = append(products, &product)
+	}
+
+	paginationResponse := &common.PaginationResponse{
+		CurrentPage:    pagination.CurrentPage,
+		ItemPerPage:    int64(pagination.ItemPerPage),
+		TotalItemCount: int32(totalCount),
+		TotalPageCount: int32(totalPages),
+	}
+	return products, paginationResponse, nil
 }
 
 func NewProductRepository(db *sql.DB) IProductRepository {

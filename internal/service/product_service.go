@@ -188,11 +188,27 @@ func (ps *productService) DeleteProduct(ctx context.Context, request *product.De
 }
 
 func (ps *productService) ListProduct(ctx context.Context, request *product.ListProductsRequest) (*product.ListProductsResponse, error) {
-	products, err := ps.productRepository.GetProductPagination(ctx, request.Pagination)
+	products, paginationResponse, err := ps.productRepository.GetProductPagination(ctx, request.Pagination)
 	if err != nil {
 		return nil, err
 	}
 
+	var data []*product.ListProductsResponseItem = make([]*product.ListProductsResponseItem, 0)
+	for _, prod := range products {
+		data = append(data, &product.ListProductsResponseItem{
+			Id:          prod.Id,
+			Name:        prod.Name,
+			Description: prod.Description,
+			Price:       prod.Price,
+			ImageUrl:    fmt.Sprintf("%s/product/%s%", os.Getenv("STORAGE_SERVICE_URL"), prod.ImageFileName),
+		})
+	}
+
+	return &product.ListProductsResponse{
+		Base:       utils.SuccessResponse("Get list products success"),
+		Pagination: paginationResponse,
+		Data:       data,
+	}, nil
 }
 
 func NewProductService(productRepository repository.IProductRepository) IProductService {

@@ -13,8 +13,15 @@ type AuthMiddleware struct {
 	cacheService *gocache.Cache
 }
 
+var publicApis = map[string]bool{
+	"/auth.AuthService/Login":              true,
+	"/auth.AuthService/Register":           true,
+	"/product.ProductService/GetProduct":   true,
+	"/product.ProductService/ListProducts": true,
+}
+
 func (am *AuthMiddleware) Middleware(ctx context.Context, req any, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (resp any, err error) {
-	if info.FullMethod == "/auth.AuthService/Login" || info.FullMethod == "/auth.AuthService/Register" || info.FullMethod == "/product.ProductService/GetProduct" {
+	if publicApis[info.FullMethod] {
 		return handler(ctx, req)
 	}
 	tokenStr, err := jwtentity.ParseTokenFromContext(ctx)
