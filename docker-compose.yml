@@ -1,0 +1,24 @@
+services:
+  grpc:
+    build:
+      context: .
+      dockerfile: Dockerfile.grpc
+    ports:
+      - "50051:50051"
+    volumes:
+      - .:/app
+    environment:
+      - APP_PORT=50051
+
+  rest:
+    build:
+      context: .
+      dockerfile: Dockerfile.rest
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+    environment:
+      - APP_PORT=3000
+    depends_on:
+      - grpc
