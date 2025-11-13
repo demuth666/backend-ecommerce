@@ -21,6 +21,7 @@ type IProductService interface {
 	UpdateProduct(ctx context.Context, request *product.UpdateProductRequest) (*product.UpdateProductResponse, error)
 	DeleteProduct(ctx context.Context, request *product.DeleteProductRequest) (*product.DeleteProductResponse, error)
 	ListProduct(ctx context.Context, request *product.ListProductsRequest) (*product.ListProductsResponse, error)
+	ListProductAdmin(ctx context.Context, request *product.ListProductsAdminRequest) (*product.ListProductsAdminResponse, error)
 }
 
 type productService struct {
@@ -205,6 +206,39 @@ func (ps *productService) ListProduct(ctx context.Context, request *product.List
 	}
 
 	return &product.ListProductsResponse{
+		Base:       utils.SuccessResponse("Get list products success"),
+		Pagination: paginationResponse,
+		Data:       data,
+	}, nil
+}
+
+func (ps *productService) ListProductAdmin(ctx context.Context, request *product.ListProductsAdminRequest) (*product.ListProductsAdminResponse, error) {
+	claims, err := jwtentity.GetClaimsFromContext(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	if claims.Role != entity.UserRoleAdmin {
+		return nil, utils.UnauthenticatedResponse()
+	}
+
+	products, paginationResponse, err := ps.productRepository.GetProductPaginationAdmin(ctx, request.Pagination)
+	if err != nil {
+		return nil, err
+	}
+
+	var data []*product.ListProductsAdminResponseItem = make([]*product.ListProductsAdminResponseItem, 0)
+	for _, prod := range products {
+		data = append(data, &product.ListProductsAdminResponseItem{
+			Id:          prod.Id,
+			Name:        prod.Name,
+			Description: prod.Description,
+			Price:       prod.Price,
+			ImageUrl:    fmt.Sprintf("%s/product/%s%", os.Getenv("STORAGE_SERVICE_URL"), prod.ImageFileName),
+		})
+	}
+
+	return &product.ListProductsAdminResponse{
 		Base:       utils.SuccessResponse("Get list products success"),
 		Pagination: paginationResponse,
 		Data:       data,

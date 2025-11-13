@@ -667,6 +667,186 @@ func (x *ListProductsResponse) GetData() []*ListProductsResponseItem {
 	return nil
 }
 
+type ListProductsAdminRequest struct {
+	state         protoimpl.MessageState    `protogen:"open.v1"`
+	Pagination    *common.PaginationRequest `protobuf:"bytes,1,opt,name=pagination,proto3" json:"pagination,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListProductsAdminRequest) Reset() {
+	*x = ListProductsAdminRequest{}
+	mi := &file_product_product_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListProductsAdminRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListProductsAdminRequest) ProtoMessage() {}
+
+func (x *ListProductsAdminRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_product_product_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListProductsAdminRequest.ProtoReflect.Descriptor instead.
+func (*ListProductsAdminRequest) Descriptor() ([]byte, []int) {
+	return file_product_product_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *ListProductsAdminRequest) GetPagination() *common.PaginationRequest {
+	if x != nil {
+		return x.Pagination
+	}
+	return nil
+}
+
+type ListProductsAdminResponseItem struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
+	Price         float64                `protobuf:"fixed64,4,opt,name=price,proto3" json:"price,omitempty"`
+	ImageUrl      string                 `protobuf:"bytes,5,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListProductsAdminResponseItem) Reset() {
+	*x = ListProductsAdminResponseItem{}
+	mi := &file_product_product_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListProductsAdminResponseItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListProductsAdminResponseItem) ProtoMessage() {}
+
+func (x *ListProductsAdminResponseItem) ProtoReflect() protoreflect.Message {
+	mi := &file_product_product_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListProductsAdminResponseItem.ProtoReflect.Descriptor instead.
+func (*ListProductsAdminResponseItem) Descriptor() ([]byte, []int) {
+	return file_product_product_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *ListProductsAdminResponseItem) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ListProductsAdminResponseItem) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ListProductsAdminResponseItem) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *ListProductsAdminResponseItem) GetPrice() float64 {
+	if x != nil {
+		return x.Price
+	}
+	return 0
+}
+
+func (x *ListProductsAdminResponseItem) GetImageUrl() string {
+	if x != nil {
+		return x.ImageUrl
+	}
+	return ""
+}
+
+type ListProductsAdminResponse struct {
+	state         protoimpl.MessageState           `protogen:"open.v1"`
+	Base          *common.BaseResponse             `protobuf:"bytes,1,opt,name=base,proto3" json:"base,omitempty"`
+	Pagination    *common.PaginationResponse       `protobuf:"bytes,2,opt,name=pagination,proto3" json:"pagination,omitempty"`
+	Data          []*ListProductsAdminResponseItem `protobuf:"bytes,3,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListProductsAdminResponse) Reset() {
+	*x = ListProductsAdminResponse{}
+	mi := &file_product_product_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListProductsAdminResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListProductsAdminResponse) ProtoMessage() {}
+
+func (x *ListProductsAdminResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_product_product_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListProductsAdminResponse.ProtoReflect.Descriptor instead.
+func (*ListProductsAdminResponse) Descriptor() ([]byte, []int) {
+	return file_product_product_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ListProductsAdminResponse) GetBase() *common.BaseResponse {
+	if x != nil {
+		return x.Base
+	}
+	return nil
+}
+
+func (x *ListProductsAdminResponse) GetPagination() *common.PaginationResponse {
+	if x != nil {
+		return x.Pagination
+	}
+	return nil
+}
+
+func (x *ListProductsAdminResponse) GetData() []*ListProductsAdminResponseItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
 var File_product_product_proto protoreflect.FileDescriptor
 
 const file_product_product_proto_rawDesc = "" +
@@ -726,14 +906,31 @@ const file_product_product_proto_rawDesc = "" +
 	"\n" +
 	"pagination\x18\x02 \x01(\v2\x1a.common.PaginationResponseR\n" +
 	"pagination\x125\n" +
-	"\x04data\x18\x03 \x03(\v2!.product.ListProductsResponseItemR\x04data2\x94\x03\n" +
+	"\x04data\x18\x03 \x03(\v2!.product.ListProductsResponseItemR\x04data\"U\n" +
+	"\x18ListProductsAdminRequest\x129\n" +
+	"\n" +
+	"pagination\x18\x01 \x01(\v2\x19.common.PaginationRequestR\n" +
+	"pagination\"\x98\x01\n" +
+	"\x1dListProductsAdminResponseItem\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
+	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x14\n" +
+	"\x05price\x18\x04 \x01(\x01R\x05price\x12\x1b\n" +
+	"\timage_url\x18\x05 \x01(\tR\bimageUrl\"\xbd\x01\n" +
+	"\x19ListProductsAdminResponse\x12(\n" +
+	"\x04base\x18\x01 \x01(\v2\x14.common.BaseResponseR\x04base\x12:\n" +
+	"\n" +
+	"pagination\x18\x02 \x01(\v2\x1a.common.PaginationResponseR\n" +
+	"pagination\x12:\n" +
+	"\x04data\x18\x03 \x03(\v2&.product.ListProductsAdminResponseItemR\x04data2\xf0\x03\n" +
 	"\x0eProductService\x12N\n" +
 	"\rCreateProduct\x12\x1d.product.CreateProductRequest\x1a\x1e.product.CreateProductResponse\x12E\n" +
 	"\n" +
 	"GetProduct\x12\x1a.product.GetProductRequest\x1a\x1b.product.GetProductResponse\x12N\n" +
 	"\rUpdateProduct\x12\x1d.product.UpdateProductRequest\x1a\x1e.product.UpdateProductResponse\x12N\n" +
 	"\rDeleteProduct\x12\x1d.product.DeleteProductRequest\x1a\x1e.product.DeleteProductResponse\x12K\n" +
-	"\fListProducts\x12\x1c.product.ListProductsRequest\x1a\x1d.product.ListProductsResponseB$Z\"go-grpc-ecommerce-be/proto/productb\x06proto3"
+	"\fListProducts\x12\x1c.product.ListProductsRequest\x1a\x1d.product.ListProductsResponse\x12Z\n" +
+	"\x11ListProductsAdmin\x12!.product.ListProductsAdminRequest\x1a\".product.ListProductsAdminResponseB$Z\"go-grpc-ecommerce-be/proto/productb\x06proto3"
 
 var (
 	file_product_product_proto_rawDescOnce sync.Once
@@ -747,47 +944,56 @@ func file_product_product_proto_rawDescGZIP() []byte {
 	return file_product_product_proto_rawDescData
 }
 
-var file_product_product_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_product_product_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_product_product_proto_goTypes = []any{
-	(*CreateProductRequest)(nil),      // 0: product.CreateProductRequest
-	(*CreateProductResponse)(nil),     // 1: product.CreateProductResponse
-	(*GetProductRequest)(nil),         // 2: product.GetProductRequest
-	(*GetProductResponse)(nil),        // 3: product.GetProductResponse
-	(*UpdateProductRequest)(nil),      // 4: product.UpdateProductRequest
-	(*UpdateProductResponse)(nil),     // 5: product.UpdateProductResponse
-	(*DeleteProductRequest)(nil),      // 6: product.DeleteProductRequest
-	(*DeleteProductResponse)(nil),     // 7: product.DeleteProductResponse
-	(*ListProductsRequest)(nil),       // 8: product.ListProductsRequest
-	(*ListProductsResponseItem)(nil),  // 9: product.ListProductsResponseItem
-	(*ListProductsResponse)(nil),      // 10: product.ListProductsResponse
-	(*common.BaseResponse)(nil),       // 11: common.BaseResponse
-	(*common.PaginationRequest)(nil),  // 12: common.PaginationRequest
-	(*common.PaginationResponse)(nil), // 13: common.PaginationResponse
+	(*CreateProductRequest)(nil),          // 0: product.CreateProductRequest
+	(*CreateProductResponse)(nil),         // 1: product.CreateProductResponse
+	(*GetProductRequest)(nil),             // 2: product.GetProductRequest
+	(*GetProductResponse)(nil),            // 3: product.GetProductResponse
+	(*UpdateProductRequest)(nil),          // 4: product.UpdateProductRequest
+	(*UpdateProductResponse)(nil),         // 5: product.UpdateProductResponse
+	(*DeleteProductRequest)(nil),          // 6: product.DeleteProductRequest
+	(*DeleteProductResponse)(nil),         // 7: product.DeleteProductResponse
+	(*ListProductsRequest)(nil),           // 8: product.ListProductsRequest
+	(*ListProductsResponseItem)(nil),      // 9: product.ListProductsResponseItem
+	(*ListProductsResponse)(nil),          // 10: product.ListProductsResponse
+	(*ListProductsAdminRequest)(nil),      // 11: product.ListProductsAdminRequest
+	(*ListProductsAdminResponseItem)(nil), // 12: product.ListProductsAdminResponseItem
+	(*ListProductsAdminResponse)(nil),     // 13: product.ListProductsAdminResponse
+	(*common.BaseResponse)(nil),           // 14: common.BaseResponse
+	(*common.PaginationRequest)(nil),      // 15: common.PaginationRequest
+	(*common.PaginationResponse)(nil),     // 16: common.PaginationResponse
 }
 var file_product_product_proto_depIdxs = []int32{
-	11, // 0: product.CreateProductResponse.base:type_name -> common.BaseResponse
-	11, // 1: product.GetProductResponse.base:type_name -> common.BaseResponse
-	11, // 2: product.UpdateProductResponse.base:type_name -> common.BaseResponse
-	11, // 3: product.DeleteProductResponse.base:type_name -> common.BaseResponse
-	12, // 4: product.ListProductsRequest.pagination:type_name -> common.PaginationRequest
-	11, // 5: product.ListProductsResponse.base:type_name -> common.BaseResponse
-	13, // 6: product.ListProductsResponse.pagination:type_name -> common.PaginationResponse
+	14, // 0: product.CreateProductResponse.base:type_name -> common.BaseResponse
+	14, // 1: product.GetProductResponse.base:type_name -> common.BaseResponse
+	14, // 2: product.UpdateProductResponse.base:type_name -> common.BaseResponse
+	14, // 3: product.DeleteProductResponse.base:type_name -> common.BaseResponse
+	15, // 4: product.ListProductsRequest.pagination:type_name -> common.PaginationRequest
+	14, // 5: product.ListProductsResponse.base:type_name -> common.BaseResponse
+	16, // 6: product.ListProductsResponse.pagination:type_name -> common.PaginationResponse
 	9,  // 7: product.ListProductsResponse.data:type_name -> product.ListProductsResponseItem
-	0,  // 8: product.ProductService.CreateProduct:input_type -> product.CreateProductRequest
-	2,  // 9: product.ProductService.GetProduct:input_type -> product.GetProductRequest
-	4,  // 10: product.ProductService.UpdateProduct:input_type -> product.UpdateProductRequest
-	6,  // 11: product.ProductService.DeleteProduct:input_type -> product.DeleteProductRequest
-	8,  // 12: product.ProductService.ListProducts:input_type -> product.ListProductsRequest
-	1,  // 13: product.ProductService.CreateProduct:output_type -> product.CreateProductResponse
-	3,  // 14: product.ProductService.GetProduct:output_type -> product.GetProductResponse
-	5,  // 15: product.ProductService.UpdateProduct:output_type -> product.UpdateProductResponse
-	7,  // 16: product.ProductService.DeleteProduct:output_type -> product.DeleteProductResponse
-	10, // 17: product.ProductService.ListProducts:output_type -> product.ListProductsResponse
-	13, // [13:18] is the sub-list for method output_type
-	8,  // [8:13] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	15, // 8: product.ListProductsAdminRequest.pagination:type_name -> common.PaginationRequest
+	14, // 9: product.ListProductsAdminResponse.base:type_name -> common.BaseResponse
+	16, // 10: product.ListProductsAdminResponse.pagination:type_name -> common.PaginationResponse
+	12, // 11: product.ListProductsAdminResponse.data:type_name -> product.ListProductsAdminResponseItem
+	0,  // 12: product.ProductService.CreateProduct:input_type -> product.CreateProductRequest
+	2,  // 13: product.ProductService.GetProduct:input_type -> product.GetProductRequest
+	4,  // 14: product.ProductService.UpdateProduct:input_type -> product.UpdateProductRequest
+	6,  // 15: product.ProductService.DeleteProduct:input_type -> product.DeleteProductRequest
+	8,  // 16: product.ProductService.ListProducts:input_type -> product.ListProductsRequest
+	11, // 17: product.ProductService.ListProductsAdmin:input_type -> product.ListProductsAdminRequest
+	1,  // 18: product.ProductService.CreateProduct:output_type -> product.CreateProductResponse
+	3,  // 19: product.ProductService.GetProduct:output_type -> product.GetProductResponse
+	5,  // 20: product.ProductService.UpdateProduct:output_type -> product.UpdateProductResponse
+	7,  // 21: product.ProductService.DeleteProduct:output_type -> product.DeleteProductResponse
+	10, // 22: product.ProductService.ListProducts:output_type -> product.ListProductsResponse
+	13, // 23: product.ProductService.ListProductsAdmin:output_type -> product.ListProductsAdminResponse
+	18, // [18:24] is the sub-list for method output_type
+	12, // [12:18] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_product_product_proto_init() }
@@ -801,7 +1007,7 @@ func file_product_product_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_product_product_proto_rawDesc), len(file_product_product_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   11,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
