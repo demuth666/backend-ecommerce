@@ -14,6 +14,7 @@ service ProductService {
   rpc DeleteProduct(DeleteProductRequest) returns (DeleteProductResponse);
   rpc ListProducts(ListProductsRequest) returns (ListProductsResponse);
   rpc ListProductsAdmin(ListProductsAdminRequest) returns (ListProductsAdminResponse);
+  rpc HighlightProducts(HighlightProductsRequest) returns (HighlightProductsResponse);
 }
 
 message CreateProductRequest {
@@ -96,4 +97,21 @@ message ListProductsAdminResponse {
   common.BaseResponse base = 1;
   common.PaginationResponse pagination = 2;
   repeated ListProductsAdminResponseItem data = 3;
+}
+
+message HighlightProductsRequest {
+}
+
+message HighlightProductsResponseItem {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  double price = 4;
+  string image_url = 5;
+}
+
+message HighlightProductsResponse {
+  common.BaseResponse base = 1;
+  common.PaginationResponse pagination = 2;
+  repeated HighlightProductsResponseItem data = 3;
 }

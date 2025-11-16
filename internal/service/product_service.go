@@ -22,6 +22,7 @@ type IProductService interface {
 	DeleteProduct(ctx context.Context, request *product.DeleteProductRequest) (*product.DeleteProductResponse, error)
 	ListProduct(ctx context.Context, request *product.ListProductsRequest) (*product.ListProductsResponse, error)
 	ListProductAdmin(ctx context.Context, request *product.ListProductsAdminRequest) (*product.ListProductsAdminResponse, error)
+	HighlightProduct(ctx context.Context, request *product.HighlightProductRequest) (*product.HighlightProductResponse, error)
 }
 
 type productService struct {
@@ -242,6 +243,29 @@ func (ps *productService) ListProductAdmin(ctx context.Context, request *product
 		Base:       utils.SuccessResponse("Get list products success"),
 		Pagination: paginationResponse,
 		Data:       data,
+	}, nil
+}
+
+func (ps *productService) HighlightProduct(ctx context.Context, request *product.HighlightProductRequest) (*product.HighlightProductResponse, error) {
+	products, err := ps.productRepository.GetProductHighlight(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	var data []*product.HighlightProductResponseItem = make([]*product.HighlightProductResponseItem, 0)
+	for _, prod := range products {
+		data = append(data, &product.HighlightProductResponseItem{
+			Id:          prod.Id,
+			Name:        prod.Name,
+			Description: prod.Description,
+			Price:       prod.Price,
+			ImageUrl:    fmt.Sprintf("%s/product/%s%", os.Getenv("STORAGE_SERVICE_URL"), prod.ImageFileName),
+		})
+	}
+
+	return &product.HighlightProductResponse{
+		Base: utils.SuccessResponse("Get highlight product success"),
+		Data: data,
 	}, nil
 }
 

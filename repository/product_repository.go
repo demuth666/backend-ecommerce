@@ -17,6 +17,7 @@ type IProductRepository interface {
 	DeleteProduct(ctx context.Context, id string, deletedAt time.Time, deletedBy string) error
 	GetProductPagination(ctx context.Context, pagination *common.PaginationRequest) ([]*entity.Product, *common.PaginationResponse, error)
 	GetProductPaginationAdmin(ctx context.Context, pagination *common.PaginationRequest) ([]*entity.Product, *common.PaginationResponse, error)
+	GetProductHighlight(ctx context.Context) ([]*entity.Product, error)
 }
 
 type productRepository struct {
@@ -223,6 +224,33 @@ func (pr *productRepository) GetProductPaginationAdmin(ctx context.Context, pagi
 		TotalPageCount: int32(totalPages),
 	}
 	return products, paginationResponse, nil
+}
+
+func (pr *productRepository) GetProductHighlight(ctx context.Context) ([]*entity.Product, error) {
+	rows, err := pr.db.QueryContext(ctx, "select id, name, description, price, image_file_name from product where is_deleted = false order by created_at desc limit 3")
+	if err != nil {
+		return nil, err
+	}
+
+	var product []*entity.Product = make([]*entity.Product, 0)
+	for rows.Next() {
+		var productEntity entity.Product
+
+		err = rows.Scan(
+			&productEntity.Id,
+			&productEntity.Name,
+			&productEntity.Description,
+			&productEntity.Price,
+			&productEntity.ImageFileName,
+		)
+		if err != nil {
+			return nil, err
+		}
+
+		product = append(product, &productEntity)
+	}
+
+	return product, nil
 }
 
 func NewProductRepository(db *sql.DB) IProductRepository {

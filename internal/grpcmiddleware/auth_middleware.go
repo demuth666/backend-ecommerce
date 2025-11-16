@@ -14,13 +14,15 @@ type AuthMiddleware struct {
 }
 
 var publicApis = map[string]bool{
-	"/auth.AuthService/Login":              true,
-	"/auth.AuthService/Register":           true,
-	"/product.ProductService/GetProduct":   true,
-	"/product.ProductService/ListProducts": true,
+	"/auth.AuthService/Login":                  true,
+	"/auth.AuthService/Register":               true,
+	"/product.ProductService/GetProduct":       true,
+	"/product.ProductService/ListProducts":     true,
+	"/product.ProductService/HighlightProduct": true,
 }
 
 func (am *AuthMiddleware) Middleware(ctx context.Context, req any, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (resp any, err error) {
+
 	if publicApis[info.FullMethod] {
 		return handler(ctx, req)
 	}

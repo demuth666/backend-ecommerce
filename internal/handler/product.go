@@ -127,6 +127,25 @@ func (ph *ProductHandler) ListProductsAdmin(ctx context.Context, request *produc
 	return res, nil
 }
 
+func (ph *ProductHandler) HighlightProduct(ctx context.Context, request *product.HighlightProductRequest) (*product.HighlightProductResponse, error) {
+	validationErrors, err := utils.CheckValidation(request)
+	if err != nil {
+		return nil, err
+	}
+	if validationErrors != nil {
+		return &product.HighlightProductResponse{
+			Base: utils.ValidationErrorResponse(validationErrors),
+		}, nil
+	}
+
+	res, err := ph.productService.HighlightProduct(ctx, request)
+	if err != nil {
+		return nil, err
+	}
+
+	return res, nil
+}
+
 func NewProductHandler(productService service.IProductService) *ProductHandler {
 	return &ProductHandler{
 		productService: productService,
