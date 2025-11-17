@@ -202,7 +202,7 @@ func (ps *productService) ListProduct(ctx context.Context, request *product.List
 			Name:        prod.Name,
 			Description: prod.Description,
 			Price:       prod.Price,
-			ImageUrl:    fmt.Sprintf("%s/product/%s%", os.Getenv("STORAGE_SERVICE_URL"), prod.ImageFileName),
+			ImageUrl:    fmt.Sprintf("%s/products/%s", os.Getenv("STORAGE_SERVICE_URL"), prod.ImageFileName),
 		})
 	}
 
@@ -235,7 +235,7 @@ func (ps *productService) ListProductAdmin(ctx context.Context, request *product
 			Name:        prod.Name,
 			Description: prod.Description,
 			Price:       prod.Price,
-			ImageUrl:    fmt.Sprintf("%s/product/%s%", os.Getenv("STORAGE_SERVICE_URL"), prod.ImageFileName),
+			ImageUrl:    fmt.Sprintf("%s/products/%s", os.Getenv("STORAGE_SERVICE_URL"), prod.ImageFileName),
 		})
 	}
 
@@ -259,7 +259,7 @@ func (ps *productService) HighlightProduct(ctx context.Context, request *product
 			Name:        prod.Name,
 			Description: prod.Description,
 			Price:       prod.Price,
-			ImageUrl:    fmt.Sprintf("%s/product/%s%", os.Getenv("STORAGE_SERVICE_URL"), prod.ImageFileName),
+			ImageUrl:    fmt.Sprintf("%s/products/%s", os.Getenv("STORAGE_SERVICE_URL"), prod.ImageFileName),
 		})
 	}
 

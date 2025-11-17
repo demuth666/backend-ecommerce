@@ -62,6 +62,6 @@ func UploadProductImageHandler(c *fiber.Ctx) error {
 	return c.JSON(fiber.Map{
 		"success":   true,
 		"message":   "Image uploaded successfully",
-		"file name": fileName,
+		"file_name": fileName,
 	})
 }
